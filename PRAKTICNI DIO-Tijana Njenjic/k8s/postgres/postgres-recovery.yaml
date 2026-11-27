@@ -1,0 +1,25 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: mac-av-postgres-recovery
+  namespace: postgres
+
+spec:
+  instances: 1
+
+  bootstrap:
+    recovery:
+      source: mac-av-postgres
+      recoveryTarget:
+        targetTime: "2026-10-06T16:21:00Z"
+
+  externalClusters:
+    - name: mac-av-postgres
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: mac-av-backup-store
+          serverName: mac-av-postgres
+
+  storage:
+    size: 10Gi

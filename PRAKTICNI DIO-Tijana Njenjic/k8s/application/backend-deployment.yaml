@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mac-av-backend
+  namespace: application
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: mac-av-backend
+
+  template:
+    metadata:
+      labels:
+        app: mac-av-backend
+
+    spec:
+      containers:
+        - name: mac-av-backend
+          image: mac-av-backend:1.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8080
+
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:postgresql://mac-av-postgres-rw.postgres.svc.cluster.local:5432/mac-av
+
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: mac-av-db-secret
+                  key: username
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mac-av-db-secret
+                  key: password

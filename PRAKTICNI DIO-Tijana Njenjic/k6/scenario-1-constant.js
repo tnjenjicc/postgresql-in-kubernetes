@@ -1,0 +1,38 @@
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+    vus: 10,
+    duration: '5m',
+
+    thresholds: {
+        http_req_failed: ['rate<0.01'],
+        http_req_duration: ['p(95)<500'],
+    },
+
+    tags: {
+        scenario: 'constant',
+    },
+};
+
+const BASE_URL = 'http://localhost:8080';
+
+const endpoints = [
+    '/api/vlasnici',
+    '/api/ljubimci',
+    '/api/veterinari',
+    '/api/pregledi',
+    '/api/terapije',
+];
+
+export default function () {
+    const endpoint = endpoints[Math.floor(Math.random() * endpoints.length)];
+
+    const response = http.get(`${BASE_URL}${endpoint}`);
+
+    check(response, {
+        'status je 200': (r) => r.status === 200,
+    });
+
+    sleep(1);
+}
