@@ -1,4 +1,4 @@
-\# PostgreSQL in Kubernetes – Mac-Av
+# PostgreSQL in Kubernetes – Mac-Av
 
 
 
@@ -6,7 +6,7 @@ This repository contains the practical implementation developed as part of my di
 
 
 
-\## Project Overview
+## Project Overview
 
 
 
@@ -18,31 +18,31 @@ The implementation covers database replication, high availability, automatic fai
 
 
 
-\## Technologies Used
+## Technologies Used
 
 
 
-\- \*\*Programming Languages:\*\* Java, JavaScript
+- **Programming Languages:** Java, JavaScript
 
-\- \*\*Backend:\*\* Spring Boot
+- **Backend:** Spring Boot
 
-\- \*\*Database:\*\* PostgreSQL
+- **Database:** PostgreSQL
 
-\- \*\*Containerization:\*\* Docker
+- **Containerization:** Docker
 
-\- \*\*Orchestration:\*\* Kubernetes
+- **Orchestration:** Kubernetes
 
-\- \*\*PostgreSQL Operator:\*\* CloudNativePG
+- **PostgreSQL Operator:** CloudNativePG
 
-\- \*\*Backup and Recovery:\*\* Barman Cloud Plugin, RustFS
+- **Backup and Recovery:** Barman Cloud Plugin, RustFS
 
-\- \*\*Performance Testing:\*\* k6
+- **Performance Testing:** k6
 
-\- \*\*Monitoring:\*\* Prometheus, Grafana
+- **Monitoring:** Prometheus, Grafana
 
 
 
-\## Documentation
+## Documentation
 
 
 
@@ -50,7 +50,7 @@ The complete diploma thesis is available in PDF format in this repository.
 
 
 
-\## Author
+## Author
 
 
 
